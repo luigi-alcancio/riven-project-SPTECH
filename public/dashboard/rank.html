@@ -83,14 +83,14 @@
                     <h2>Elo dos jogadores</h2>
                     <p>Jogadores cadastrados por elo</p>
                     <div class="area-canvas">
-                        <canvas id="myChart"></canvas>
+                        <canvas id="grafico_barra"></canvas>
                     </div>
                 </div>
                 <div class="grafico">
                     <h2>Média de acertos no quiz por elo</h2>
                     <p>Acertos médios (0 a 15)</p>
                     <div class="area-canvas">
-                        <canvas id="myChart2"></canvas>
+                        <canvas id="grafico_linha"></canvas>
                     </div>
                 </div>
 
@@ -160,32 +160,22 @@
 <script>
     document.getElementById("nome_usuario_header").textContent = "Olá, " + sessionStorage.NOME_USUARIO;
 
-    let canvas_jogadores = document.getElementById('myChart');
-    let canvas_acertos = document.getElementById('myChart2');
+    // As cores e a ordem dos elos são compartilhadas pelos dois gráficos.
     let verde = '#88C0A0';
     let dourado = '#E0CC96';
     let texto_cinza = '#AFAFAF';
     let linha_grade = '#2A2A2A';
 
     let nomes_elos = ['Unranked', 'Ferro', 'Bronze', 'Prata', 'Ouro', 'Platina', 'Esmeralda', 'Diamante', 'Mestre', 'Grão-Mestre', 'Challenger'];
-    let jogadores_por_elo = [];
-    let acertos_por_elo = [];
-    let cores_barras = [];
-
-    for (let i = 0; i < nomes_elos.length; i++) {
-        jogadores_por_elo.push(0);
-        acertos_por_elo.push(null);
-    }
-
-    carregar_kpi_e_grafico_jogadores_por_elo();
+    // Busca os dados dos gráficos quando o script da página é executado.
+    obter_dados();
     preencher_kpi_media_quiz();
-    carregar_dados_grafico_media_por_elo();
     preencher_kpi_tentativas_quiz();
     preencher_tabela_top_quiz();
     preencher_tabela_top_matchups();
 
-    function carregar_kpi_e_grafico_jogadores_por_elo() {
-
+    function obter_dados() {
+        // Busca os jogadores por elo e entrega o resultado ao gráfico de barras.
         fetch('/rank/listar_jogadores_por_elo').then(function (resposta) {
             if (resposta.ok) {
                 return resposta.json();
@@ -193,38 +183,23 @@
                 throw new Error('Não foi possível consultar os jogadores por elo.');
             }
         }).then(function (dados) {
-            // Procura cada elo retornado pela API e preenche sua posição no array.
-            for (let i = 0; i < dados.length; i++) {
-                for (let j = 0; j < nomes_elos.length; j++) {
-                    if (dados[i].elo == nomes_elos[j]) {
-                        jogadores_por_elo[j] = Number(dados[i].quantidade_cadastrado);
-                    }
-                }
-            }
-
-            // Encontra o maior total;
-            let maior_quantidade = 0;
-            let elo_mais_jogadores = 'Sem cadastrados';
-            for (let i = 0; i < jogadores_por_elo.length; i++) {
-                if (jogadores_por_elo[i] > maior_quantidade) {
-                    maior_quantidade = jogadores_por_elo[i];
-                    elo_mais_jogadores = nomes_elos[i];
-                }
-            }
-            document.getElementById('kpi_elo_mais_jogadores').textContent = elo_mais_jogadores;
-
-            // Destaca todas as barras com o maior número como dourado e as outras como verde.
-            for (let i = 0; i < jogadores_por_elo.length; i++) {
-                if (jogadores_por_elo[i] == maior_quantidade) {
-                    cores_barras.push(dourado);
-                } else {
-                    cores_barras.push(verde);
-                }
-            }
-            criar_grafico_jogadores_por_elo();
+            plotar_grafico_barra(dados);
         }).catch(function (erro) {
             // Avisa sobre a falha sem apresentar um número fictício na KPI.
             document.getElementById('kpi_elo_mais_jogadores').textContent = 'Indisponível';
+            console.log(erro);
+        });
+
+        // Busca as médias em uma consulta própria e entrega o resultado ao gráfico de linha.
+        fetch('/rank/listar_media_quiz_por_elo').then(function (resposta) {
+            if (resposta.ok) {
+                return resposta.json();
+            } else {
+                throw new Error('Não foi possível consultar a média do quiz por elo.');
+            }
+        }).then(function (dados) {
+            plotar_grafico_linha(dados);
+        }).catch(function (erro) {
             console.log(erro);
         });
     }
@@ -260,30 +235,6 @@
             document.getElementById('kpi_tentativas_quiz').textContent = dados[0].tentativas;
         }).catch(function (erro) {
             document.getElementById('kpi_tentativas_quiz').textContent = 'Indisponível';
-            console.log(erro);
-        });
-    }
-
-    function carregar_dados_grafico_media_por_elo() {
-        // Preenche as médias mantendo a mesma ordem de nomes usada no gráfico de jogadores.
-        fetch('/rank/listar_media_quiz_por_elo').then(function (resposta) {
-            if (resposta.ok) {
-                return resposta.json();
-            } else {
-                throw new Error('Não foi possível consultar a média do quiz por elo.');
-            }
-        }).then(function (dados) {
-            for (let i = 0; i < dados.length; i++) {
-                for (let j = 0; j < nomes_elos.length; j++) {
-                    if (dados[i].elo == nomes_elos[j]) {
-                        acertos_por_elo[j] = Number(dados[i].pontuacao_media);
-                    }
-                }
-            }
-
-            // Desenha o gráfico somente com as médias por elo recebidas.
-            criar_grafico_media_por_elo();
-        }).catch(function (erro) {
             console.log(erro);
         });
     }
@@ -358,7 +309,43 @@
         });
     }
 
-    function criar_grafico_jogadores_por_elo() {
+    function plotar_grafico_barra(dados) {
+        // Cria os arrays deste gráfico, começando com zero jogadores em cada elo.
+        let jogadores_por_elo = [];
+        let cores_barras = [];
+        for (let i = 0; i < nomes_elos.length; i++) {
+            jogadores_por_elo.push(0);
+        }
+
+        // Coloca cada quantidade recebida na posição correspondente ao nome do elo.
+        for (let i = 0; i < dados.length; i++) {
+            for (let j = 0; j < nomes_elos.length; j++) {
+                if (dados[i].elo == nomes_elos[j]) {
+                    jogadores_por_elo[j] = Number(dados[i].quantidade_cadastrado);
+                }
+            }
+        }
+
+        // Usa os mesmos dados das barras para preencher a KPI do elo mais cadastrado.
+        let maior_quantidade = 0;
+        let elo_mais_jogadores = 'Sem cadastrados';
+        for (let i = 0; i < jogadores_por_elo.length; i++) {
+            if (jogadores_por_elo[i] > maior_quantidade) {
+                maior_quantidade = jogadores_por_elo[i];
+                elo_mais_jogadores = nomes_elos[i];
+            }
+        }
+        document.getElementById('kpi_elo_mais_jogadores').textContent = elo_mais_jogadores;
+
+        // Destaca em dourado as maiores quantidades e usa verde nas demais barras.
+        for (let i = 0; i < jogadores_por_elo.length; i++) {
+            if (jogadores_por_elo[i] == maior_quantidade) {
+                cores_barras.push(dourado);
+            } else {
+                cores_barras.push(verde);
+            }
+        }
+
         // O plugin escreve a quantidade real em cima de cada barra.
         let valores_nas_barras = {
             id: 'valores_nas_barras',
@@ -381,8 +368,9 @@
             }
         };
 
-        // Desenha o gráfico com os arrays preenchidos pela consulta.
-        new Chart(canvas_jogadores, {
+        // Pega a ferramenta de desenho do canvas e cria o gráfico com os arrays preparados.
+        let ctx = document.getElementById('grafico_barra').getContext('2d');
+        new Chart(ctx, {
             type: 'bar',
             data: {
                 labels: nomes_elos,
@@ -417,9 +405,25 @@
         });
     }
 
-    function criar_grafico_media_por_elo() {
-        // Usa o array de acertos por elo retornados pelo banco, de 0 a 15.
-        new Chart(canvas_acertos, {
+    function plotar_grafico_linha(dados) {
+        // Começa sem média em cada elo; null evita apresentar zero quando não há tentativas.
+        let acertos_por_elo = [];
+        for (let i = 0; i < nomes_elos.length; i++) {
+            acertos_por_elo.push(null);
+        }
+
+        // Organiza as médias recebidas na mesma ordem dos elos do gráfico de barras.
+        for (let i = 0; i < dados.length; i++) {
+            for (let j = 0; j < nomes_elos.length; j++) {
+                if (dados[i].elo == nomes_elos[j]) {
+                    acertos_por_elo[j] = Number(dados[i].pontuacao_media);
+                }
+            }
+        }
+
+        // Pega a ferramenta de desenho do canvas e cria o gráfico de acertos de 0 a 15.
+        let ctx = document.getElementById('grafico_linha').getContext('2d');
+        new Chart(ctx, {
             type: 'line',
             data: {
                 labels: nomes_elos,
