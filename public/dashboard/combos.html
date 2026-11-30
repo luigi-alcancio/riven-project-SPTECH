@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build</title>
+
+    <script src="../js/sessao.js"></script>
+
+    <link rel="stylesheet" href="../css/global-dash.css">
+    <link rel="stylesheet" href="../css/combos.css">
+    <link rel="stylesheet" href="../css/header-left.css">
+    <link rel="icon" href="../assets/icon/favicon2.ico">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+</head>
+
+<body onload="randomizar_combo()" onkeyup="teclar_combo(event)">
+
+    <div class="header-top">
+        <a href="home.html" class="logo">
+            <span>O Duelista</span>
+            <img src="../assets/icon/riven_icon_1.png" alt="SwordRiven">
+        </a>
+        <div class="area-usuario">
+            <span id="nome_usuario_header">Olá, Usuário</span>
+            <img class="avatar-riven" src="../assets/imgs/avatar_riven.png" alt="Avatar">
+        </div>
+    </div>
+
+    <div class="container-home-header-left">
+
+        <div class="header-left">
+            <nav class="menu">
+                <a href="home.html" class="efeito-hover-side">
+                    <img class="icon-home" src="../assets/icon/icon-home.svg" alt="icon-home">
+                    <span>Home</span></a>
+                <a href="match-up.html" class="efeito-hover-side">
+                    <img class="icon-match" src="../assets/icon/icon-match.svg" alt="icon-match">
+                    <span>Match-ups</span></a>
+                <a href="build.html" class="efeito-hover-side">
+                    <img class="icon-build" src="../assets/icon/icon-build.svg" alt="icon-build">
+                    <span>Runas e Builds</span></a>
+                <a href="quiz.html" class="efeito-hover-side">
+                    <img class="icon-quiz" src="../assets/icon/icon-quiz.svg" alt="icon-quiz">
+                    <span>Quiz</span></a>
+                <a href="rank.html" class="efeito-hover-side">
+                    <img class="icon-bar" src="../assets/icon/icon-bar.svg" alt="icon-bar">
+                    <span>Ranks</span></a>
+                <a href="combos.html" class="efeito-hover-side  ativo">
+                    <img class="icon-bar" src="../assets/icon/icon-combos.svg" alt="icon-combos">
+                    <span>Combos</span></a>
+            </nav>
+            <a href="../index.html" class="sair">Sair</a>
+        </div>
+
+        <main class="combos">
+
+            <div class="titulo">
+
+                <h1>Treino de combos</h1>
+                <p>Assista ao combo e repita com o teclado</p>
+
+            </div>
+            <div class="container-video">
+                <div class="descricao-combo">
+                    <h3 id="nome_combo">Combo:</h3>
+                    <p id="dificuldade_combo">Dificuldade:</p>
+                </div>
+                <iframe id="video_combo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; 
+                picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                </iframe>
+            </div>
+            <div class="containeer-teclas">
+
+                <div class="cards_teclas" id="cards_teclas"></div>
+            </div>
+            <div class="dica">
+
+                <div class="dica-titulo">
+                    <img src="../assets/icon/icon-light.svg" alt="Lâmpada">
+                    <h3>Dica de combo:</h3>
+                </div>
+
+                <div class="divisor"></div>
+
+                <div class="dica-texto">
+                    <h4>O clique no chão e os AA é essencial!</h4>
+                    <p>No site é dificil simular o clique no chão e os AA, porém in game será necessário!!</p>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
+<script>
+    // Preenche o cabeçalho com o nome guardado no login.
+    document.getElementById("nome_usuario_header").textContent = "Olá, " + sessionStorage.NOME_USUARIO;
+
+    let combos = [
+        {
+            combo: "Burst",
+            video: "https://www.youtube.com/embed/Joy9-oyigyA?si=N47GskxVUlfZIJ0q",
+            dificuldade: "Difícil",
+            teclas: [
+                "E",
+                "R",
+                "Q",
+                "Q2",
+                "W",
+                "S",
+                "Q3",
+                "R2",
+            ]
+        },
+        {
+            combo: "Burst",
+            video: "https://www.youtube.com/embed/HvxEEntVLag?si=8NfFSGm0ciXqZtLC",
+            dificuldade: "Extreme",
+            teclas: [
+                "E",
+                "R",
+                "Q",
+                "W",
+                "S",
+                "Q2",
+                "R2",
+                "Q3",
+            ]
+        },
+        {
+            combo: "Burst",
+            video: "https://www.youtube.com/embed/7ez3BXa1AwE?si=PMJlMRT-eEhVlJrv",
+            dificuldade: "Extreme",
+            teclas: [
+                "E",
+                "R",
+                "Q",
+                "W",
+                "S",
+                "Q2",
+                "R2",
+                "Q3",
+            ]
+        },
+        {
+            combo: "Burst",
+            video: "https://www.youtube.com/embed/IrJSFJ3W_M8?si=0qXrzt7gB4t3O2UR",
+            dificuldade: "Fácil",
+            teclas: [
+                "E",
+                "W",
+                "Q",
+                "Q2",
+                "Q3",
+            ]
+        },
+        {
+            combo: "Burst",
+            video: "https://www.youtube.com/embed/vGNHMZZ5lIE?si=kY9iWvJwz0amcdtE",
+            dificuldade: "Médio",
+            teclas: [
+                "E",
+                "R",
+                "Q",
+                "Q2",
+                "Q3",
+                "W",
+                "R2",
+            ]
+        },
+        {
+            combo: "Cancel Animation",
+            video: "https://www.youtube.com/embed/vGNHMZZ5lIE?si=kY9iWvJwz0amcdtE",
+            dificuldade: "Difícil",
+            teclas: [
+                "W",
+                "S",
+                "Q3",
+                "R",
+            ]
+        },
+        {
+            combo: "Cancel Animation",
+            video: "https://www.youtube.com/embed/vGNHMZZ5lIE?si=kY9iWvJwz0amcdtE",
+            dificuldade: "Médio",
+            teclas: [
+                "W",
+                "S",
+                "Q",
+                "R",
+            ]
+        },
+        {
+            combo: "Cancel Animation",
+            video: "https://www.youtube.com/embed/vGNHMZZ5lIE?si=kY9iWvJwz0amcdtE",
+            dificuldade: "Médio",
+            teclas: [
+                "Q",
+                "Q2",
+                "Q3",
+            ]
+        },
+        {
+            combo: "Cancel Animation",
+            video: "https://www.youtube.com/embed/vGNHMZZ5lIE?si=kY9iWvJwz0amcdtE",
+            dificuldade: "Fácil",
+            teclas: [
+                "E",
+                "R",
+                "Q",
+            ]
+        },
+
+
+    ];
+
+    // Guarda o combo exibido, a próxima posição e o bloqueio durante o feedback.
+    let combo_atual = -1;
+    let posicao_tecla = 0;
+    let teclado_bloqueado = false;
+
+    function randomizar_combo() {
+        // Sorteia uma posição usando a quantidade de combos cadastrados.
+        let combo_sorteado = Math.round(Math.random() * (combos.length - 1));
+
+        // Se repetir o atual, avança uma posição e volta ao início ao chegar ao fim.
+        if (combo_sorteado == combo_atual && combos.length > 1) {
+            combo_sorteado = combo_sorteado + 1;
+
+            if (combo_sorteado == combos.length) {
+                combo_sorteado = 0;
+            }
+        }
+
+        // Reinicia o treino e carrega as informações do combo escolhido.
+        combo_atual = combo_sorteado;
+        posicao_tecla = 0;
+        teclado_bloqueado = false;
+        document.getElementById("nome_combo").textContent = "Combo: " + combos[combo_atual].combo;
+        document.getElementById("dificuldade_combo").textContent = "Dificuldade: " + combos[combo_atual].dificuldade;
+        document.getElementById("video_combo").src = combos[combo_atual].video;
+
+        // Apaga os cards anteriores e cria um novo card para cada tecla do array.
+        let container_teclas = document.getElementById("cards_teclas");
+        container_teclas.textContent = "";
+        container_teclas.classList.remove("tremer_teclas");
+
+        for (let i = 0; i < combos[combo_atual].teclas.length; i++) {
+            let card_tecla = document.createElement("div");
+            card_tecla.classList.add("card-tecla");
+            card_tecla.textContent = combos[combo_atual].teclas[i];
+            container_teclas.appendChild(card_tecla);
+        }
+    }
+
+    function teclar_combo(evento) {
+        // Ignora teclas durante as pausas ou antes do primeiro sorteio.
+        if (teclado_bloqueado || combo_atual == -1) {
+            return;
+        }
+
+        // Compara em maiúsculas. Q2/Q3 usam Q e R2 usa R no teclado.
+        let tecla_digitada = evento.key.toUpperCase();
+        let tecla_esperada = combos[combo_atual].teclas[posicao_tecla].charAt(0).toUpperCase(); //charAt(0) pega apenas a primeira letra do texto.
+        let cards_teclas = document.querySelectorAll(".card-tecla");
+
+        if (tecla_digitada == tecla_esperada) {
+            // Marca o acerto e passa a esperar a próxima tecla da sequência.
+            cards_teclas[posicao_tecla].classList.add("tecla_certa");
+            posicao_tecla = posicao_tecla + 1;
+
+            // Ao completar, mostra os cards verdes antes de sortear outro combo.
+            if (posicao_tecla == combos[combo_atual].teclas.length) {
+                teclado_bloqueado = true;
+                setTimeout(randomizar_combo, 400);
+            }
+        } else {
+            // Destaca onde ocorreu o erro e faz os cards tremerem por 300 ms.
+            cards_teclas[posicao_tecla].classList.add("tecla_errada");
+            document.getElementById("cards_teclas").classList.add("tremer_teclas");
+            teclado_bloqueado = true;
+            setTimeout(reiniciar_teclas, 300);
+        }
+    }
+
+    function reiniciar_teclas() {
+        // Remove as cores para tentar novamente o mesmo combo desde o início.
+        let cards_teclas = document.querySelectorAll(".card-tecla");
+
+        for (let i = 0; i < cards_teclas.length; i++) {
+            cards_teclas[i].classList.remove("tecla_certa");
+            cards_teclas[i].classList.remove("tecla_errada");
+        }
+
+        document.getElementById("cards_teclas").classList.remove("tremer_teclas");
+        posicao_tecla = 0;
+        teclado_bloqueado = false;
+    }
+
+</script>

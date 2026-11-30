@@ -1,0 +1,222 @@
+.combos {
+    display: flex;
+    flex-direction: column;
+
+    padding-left: 60px;
+    padding-top: 30px;
+    padding-bottom: 30px;
+    padding-right: 100px;
+
+    gap: 16px;
+}
+
+.combos::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: url('../assets/imgs/background-combos.jpg') no-repeat;
+    background-size: 115%;
+    background-position: -200% 50%;
+    filter: saturate(0.5) opacity(0.8);
+}
+
+.combos::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(
+        90deg,
+        #111111 0%,
+        #111111 38%,
+        rgba(17, 17, 17, 0.92) 44%,
+        rgba(17, 17, 17, 0.70) 50%,
+        rgba(17, 17, 17, 0.40) 56%,
+        rgba(17, 17, 17, 0.15) 62%,
+        rgba(17, 17, 17, 0) 70%
+    );
+}
+
+.titulo h1 {
+    color: #FFFFFF;
+    font-size: 44px;
+    font-family: 'DM Sans', sans-serif;
+    justify-self: center;
+}
+
+.titulo p {
+    color: #AFAFAF;
+    font-size: 24px;
+    font-family: 'DM Sans', sans-serif;
+    justify-self: center;
+}
+
+.dica{
+    background-color: #111111;
+    border: solid 2px #3C3C3C;
+    border-radius: 15px;
+    height: 100px;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 28px;
+}
+
+.dica-titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0; /* minha anotação: flex-shrink = 0: o item nunca encolhe. mesmo que estoure a div*/
+}
+
+.dica-titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0; /* minha anotação: flex-shrink = 0: o item nunca encolhe. mesmo que estoure a div*/
+}
+
+.dica-titulo img {
+    width: 60px;
+}
+
+.dica-titulo h3 {
+    font-size: 24px;
+    color: #e9e0cc;
+    white-space: nowrap;
+}
+
+.divisor {
+    width: 3px;
+    align-self: stretch; /* anotação para entender o stretch : Estica até preencher a altura da linha. */
+    background-color: #3C3C3C;
+    border-radius: 2px;
+}
+
+.dica-texto {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.dica-texto h4 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    color: #f1f1f1;
+}
+
+.dica-texto p {
+    font-size: 16px;
+    color: #AFAFAF;
+}
+
+.container-video iframe{
+    flex: 1;
+    min-width: 810px;
+    background-color: #111111;
+    border: solid 2px #3C3C3C;
+    border-radius: 15px;
+}
+
+.container-video{
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.descricao-combo{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 52%;
+    color: #D9C7A0;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.descricao-combo p{
+    background-color: #3a1620;
+    color: #eaeaea;
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 16px;
+    align-self: center;
+    
+}
+
+.descricao-combo h3{
+    border-radius: 10px;
+    font-size: 18px;
+    align-self: center;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.cards_teclas{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 30px;
+}
+
+.containeer-teclas{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}
+
+.card-tecla {
+    background-color: #111111f2;
+    border: solid 1px #c1c1c17c;
+    border-radius: 16px;
+    width: 95px;
+    height: 95px;
+    gap: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #cacaca;
+    font-weight: bolder;
+    font-size: 22px;
+}
+
+/* O JavaScript adiciona esta classe em cada tecla acertada. */
+.card-tecla.tecla_certa {
+    background-color: #16452c;
+    border-color: #4ade80;
+    color: #dcfce7;
+}
+
+/* O vermelho indica a posição da sequência em que o jogador errou. */
+.card-tecla.tecla_errada {
+    background-color: #601e27;
+    border-color: #f87171;
+    color: #fee2e2;
+}
+
+/* Move o conjunto de cards rapidamente para os lados durante o erro. */
+.tremer_teclas {
+    animation: tremida_teclas 300ms;
+}
+
+@keyframes tremida_teclas {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25%, 75% {
+        transform: translateX(-6px);
+    }
+    50% {
+        transform: translateX(6px);
+    }
+}

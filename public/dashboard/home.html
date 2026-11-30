@@ -47,6 +47,9 @@
                 <a href="rank.html" class="efeito-hover-side">
                     <img class="icon-bar" src="../assets/icon/icon-bar.svg" alt="icon-bar">
                     <span>Ranks</span></a>
+                <a href="combos.html" class="efeito-hover-side">
+                    <img class="icon-bar" src="../assets/icon/icon-combos.svg" alt="icon-combos">
+                    <span>Combos</span></a>
             </nav>
             <a href="../index.html" class="sair">Sair</a>
         </div>
@@ -91,7 +94,8 @@
                                 <option value="Challenger">Challenger</option>
                             </select>
                             <div class="botoes_edicao_rank">
-                                <button type="button" id="btn_salvar_rank" onclick="salvar_rank_usuario()">Salvar</button>
+                                <button type="button" id="btn_salvar_rank"
+                                    onclick="salvar_rank_usuario()">Salvar</button>
                                 <button type="button" onclick="fechar_edicao_rank()">Cancelar</button>
                             </div>
                         </div>
@@ -232,7 +236,7 @@
     }
 
     function salvar_rank_usuario() {
-        
+
         let rank_usuario = document.getElementById("sel_rank_usuario").value;
         let botao_salvar = document.getElementById("btn_salvar_rank");
         botao_salvar.disabled = true;
