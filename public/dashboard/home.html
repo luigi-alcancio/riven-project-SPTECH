@@ -300,26 +300,28 @@
 
     function carregar_favoritos_home() {
         let id_usuario = Number(sessionStorage.ID_USUARIO);
-        let curtidas_usuario;
 
         // Busca os IDs dos campeões favoritados usando a rota existente.
-        fetch("/campeao/listar_curtidas?id_usuario=" + id_usuario).then(function (resposta) {
+        // O async permite usar await para aguardar as próximas operações nesta função.
+        fetch("/campeao/listar_curtidas?id_usuario=" + id_usuario).then(async function (resposta) {
+            let curtidas_usuario;
             if (resposta.ok) {
-                return resposta.json();
+                // Aguarda a leitura dos dados das curtidas antes de continuar.
+                curtidas_usuario = await resposta.json();
             } else {
                 throw new Error("Não foi possível consultar os favoritos.");
             }
-        }).then(function (curtidas) {
-            // Guarda as curtidas e busca os nomes e as imagens dos campeões.
-            curtidas_usuario = curtidas;
-            return fetch("/campeao/listar_campeao");
-        }).then(function (resposta) {
-            if (resposta.ok) {
-                return resposta.json();
+
+            // Aguarda a consulta dos nomes e das imagens dos campeões.
+            let resposta_campeoes = await fetch("/campeao/listar_campeao");
+            let campeoes;
+            if (resposta_campeoes.ok) {
+                // Aguarda a leitura dos campeões antes de preencher os cards.
+                campeoes = await resposta_campeoes.json();
             } else {
                 throw new Error("Não foi possível consultar os campeões.");
             }
-        }).then(function (campeoes) {
+
             let cards_favoritos = document.querySelectorAll(".caixa-card-match a");
 
             // Preenche até três cards; os espaços restantes continuam com o sinal de +.
