@@ -120,8 +120,9 @@
 
 /* Mantém a moldura e mostra a imagem inteira, sem cortar o vídeo. */
 .container-video video{
-    width: 810px;
+    width: 900px;
     max-width: 100%;
+    flex: 1;
     aspect-ratio: 16 / 9;
     object-fit: contain;
     background-color: #111111;
@@ -130,7 +131,6 @@
 }
 
 .container-video{
-    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
