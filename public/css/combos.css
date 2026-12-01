@@ -118,9 +118,12 @@
     color: #AFAFAF;
 }
 
-.container-video iframe{
-    flex: 1;
-    min-width: 810px;
+/* Mantém a moldura e mostra a imagem inteira, sem cortar o vídeo. */
+.container-video video{
+    width: 810px;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
     background-color: #111111;
     border: solid 2px #3C3C3C;
     border-radius: 15px;

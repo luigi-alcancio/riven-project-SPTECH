@@ -67,9 +67,7 @@
                     <h3 id="nome_combo">Combo:</h3>
                     <p id="dificuldade_combo">Dificuldade:</p>
                 </div>
-                <iframe id="video_combo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; 
-                picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-                </iframe>
+                <video id="video_combo" autoplay loop playsinline onclick="reproduzir_video()"></video>
             </div>
             <div class="containeer-teclas">
 
@@ -105,7 +103,7 @@
     let combos = [
         {
             combo: "Burst",
-            video: "https://www.youtube.com/embed/Joy9-oyigyA?si=N47GskxVUlfZIJ0q",
+            video: "../assets/video/Burst-Dificil.mp4",
             dificuldade: "Difícil",
             teclas: [
                 "E",
@@ -120,7 +118,7 @@
         },
         {
             combo: "Burst",
-            video: "https://www.youtube.com/embed/HvxEEntVLag?si=8NfFSGm0ciXqZtLC",
+            video: "../assets/video/Burst-Extreme.mp4",
             dificuldade: "Extreme",
             teclas: [
                 "E",
@@ -135,7 +133,7 @@
         },
         {
             combo: "Burst",
-            video: "https://www.youtube.com/embed/7ez3BXa1AwE?si=PMJlMRT-eEhVlJrv",
+            video: "../assets/video/Burst-Extreme2.mp4",
             dificuldade: "Extreme",
             teclas: [
                 "E",
@@ -150,7 +148,7 @@
         },
         {
             combo: "Burst",
-            video: "https://www.youtube.com/embed/IrJSFJ3W_M8?si=0qXrzt7gB4t3O2UR",
+            video: "../assets/video/burst-facil2.mp4",
             dificuldade: "Fácil",
             teclas: [
                 "E",
@@ -162,7 +160,7 @@
         },
         {
             combo: "Burst",
-            video: "https://www.youtube.com/embed/vGNHMZZ5lIE?si=kY9iWvJwz0amcdtE",
+            video: "../assets/video/burst-medio-2.mp4",
             dificuldade: "Médio",
             teclas: [
                 "E",
@@ -176,7 +174,7 @@
         },
         {
             combo: "Cancel Animation",
-            video: "https://www.youtube.com/embed/vGNHMZZ5lIE?si=kY9iWvJwz0amcdtE",
+            video: "../assets/video/Cancel-animation-Hard.mp4",
             dificuldade: "Difícil",
             teclas: [
                 "W",
@@ -187,7 +185,7 @@
         },
         {
             combo: "Cancel Animation",
-            video: "https://www.youtube.com/embed/vGNHMZZ5lIE?si=kY9iWvJwz0amcdtE",
+            video: "../assets/video/Cancel-animation-medio.mp4",
             dificuldade: "Médio",
             teclas: [
                 "W",
@@ -198,7 +196,7 @@
         },
         {
             combo: "Cancel Animation",
-            video: "https://www.youtube.com/embed/vGNHMZZ5lIE?si=kY9iWvJwz0amcdtE",
+            video: "../assets/video/fastcombo-medio.mp4",
             dificuldade: "Médio",
             teclas: [
                 "Q",
@@ -208,12 +206,23 @@
         },
         {
             combo: "Cancel Animation",
-            video: "https://www.youtube.com/embed/vGNHMZZ5lIE?si=kY9iWvJwz0amcdtE",
+            video: "../assets/video/finalizar-facil.mp4",
             dificuldade: "Fácil",
             teclas: [
                 "E",
                 "R",
                 "Q",
+            ]
+        },
+        {
+            combo: "Harass",
+            video: "../assets/video/harass-medio.mp4",
+            dificuldade: "Médio",
+            teclas: [
+                "Q",
+                "W",
+                "E",    
+                "Q2",
             ]
         },
 
@@ -244,7 +253,10 @@
         teclado_bloqueado = false;
         document.getElementById("nome_combo").textContent = "Combo: " + combos[combo_atual].combo;
         document.getElementById("dificuldade_combo").textContent = "Dificuldade: " + combos[combo_atual].dificuldade;
-        document.getElementById("video_combo").src = combos[combo_atual].video;
+        // Carrega o MP4 do combo e reinicia o player para tentar o autoplay com som.
+        let video_combo = document.getElementById("video_combo");
+        video_combo.src = combos[combo_atual].video;
+        video_combo.load();
 
         // Apaga os cards anteriores e cria um novo card para cada tecla do array.
         let container_teclas = document.getElementById("cards_teclas");
@@ -257,6 +269,11 @@
             card_tecla.textContent = combos[combo_atual].teclas[i];
             container_teclas.appendChild(card_tecla);
         }
+    }
+
+    function reproduzir_video() {
+        // O clique permite iniciar com som quando o navegador bloqueia o autoplay.
+        document.getElementById("video_combo").play();
     }
 
     function teclar_combo(evento) {
